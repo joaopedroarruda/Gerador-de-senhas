@@ -7,6 +7,7 @@ import copy from 'clipboard-copy';
 
 const passwordBtnEl = document.querySelector('button')
 const displayPasswordEl = document.querySelector('h2')
+const btnCopy = document.querySelector('#copy')
 
 passwordBtnEl.addEventListener('click', () =>{
     const randomPassword = nanoid()
@@ -19,4 +20,23 @@ displayPasswordEl.addEventListener('click', (event) => {
   alert('Senha copiada!');
 });
 
+
+btnCopy.addEventListener('click', (event) => {
+    const senha = displayPasswordEl.innerText
+
+    if (senha === '...') {
+      alert('Gere uma senha primeiro!')
+      return
+      }
+
+    copy(senha)
+    // Se não tivesse a biblioteca, ficaria 
+    // navigator.clipboard.writeText(senha)
+
+    btnCopy.innerText = 'Copiado!'
+
+    setTimeout(() => {
+      btnCopy.innerText = 'Copiar'
+    }, 2000)
+})
 
